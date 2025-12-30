@@ -1,0 +1,92 @@
+{% extends 'cafe/base.html' %}
+
+{% block title %}{{ coffee.name }} - Anteiku Coffee{% endblock %}
+
+{% block content %}
+<style>
+    .detail-container {
+        background: white;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    
+    .detail-image {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .detail-info h1 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        font-size: 2.5rem;
+    }
+    
+    .detail-category {
+        display: inline-block;
+        padding: 8px 15px;
+        background: #3498db;
+        color: white;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .detail-description {
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+    
+    .detail-price {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #e74c3c;
+        margin-bottom: 30px;
+    }
+    
+    .detail-actions {
+        display: flex;
+        gap: 15px;
+    }
+    
+    @media (max-width: 768px) {
+        .detail-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="detail-container">
+    <div>
+        {% if coffee.image %}
+            <img src="{{ coffee.image.url }}" alt="{{ coffee.name }}" class="detail-image">
+        {% else %}
+            <div class="detail-image" style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+        {% endif %}
+    </div>
+    
+    <div class="detail-info">
+        <h1>{{ coffee.name }}</h1>
+        
+        <span class="detail-category">{{ coffee.get_category_display }}</span>
+        
+        <p class="detail-description">{{ coffee.description }}</p>
+        
+        <div class="detail-price">₹{{ coffee.price }}</div>
+        
+        <div class="detail-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'add_to_cart' coffee.pk %}" class="btn">Add to Cart</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn">Login to Order</a>
+            {% endif %}
+            <a href="{% url 'home' %}" class="btn btn-secondary">Back to Menu</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

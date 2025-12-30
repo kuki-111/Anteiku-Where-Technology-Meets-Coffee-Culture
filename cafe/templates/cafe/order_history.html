@@ -1,0 +1,133 @@
+{% extends 'cafe/base.html' %}
+
+{% block title %}Order History - Anteiku Coffee{% endblock %}
+
+{% block content %}
+<style>
+    .orders-header {
+        margin-bottom: 30px;
+    }
+    
+    .orders-header h1 {
+        color: #2c3e50;
+    }
+    
+    .order-card {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #eee;
+        margin-bottom: 20px;
+    }
+    
+    .order-id {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+    
+    .order-status {
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        color: white;
+    }
+    
+    .status-pending { background: #f39c12; }
+    .status-processing { background: #3498db; }
+    .status-completed { background: #27ae60; }
+    .status-cancelled { background: #e74c3c; }
+    
+    .order-items {
+        margin: 20px 0;
+    }
+    
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        color: #555;
+    }
+    
+    .order-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 2px solid #eee;
+        margin-top: 20px;
+    }
+    
+    .order-total {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #e74c3c;
+    }
+    
+    .order-date {
+        color: #7f8c8d;
+    }
+    
+    .no-orders {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 10px;
+    }
+    
+    .no-orders h2 {
+        color: #7f8c8d;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="orders-header">
+    <h1>📦 Order History</h1>
+</div>
+
+{% if orders %}
+    {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <div class="order-id">Order #{{ order.id }}</div>
+                <span class="order-status status-{{ order.status }}">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+            
+            <div class="order-items">
+                {% for item in order.items.all %}
+                    <div class="order-item">
+                        <span>{{ item.coffee.name }} x {{ item.quantity }}</span>
+                        <span>₹{{ item.price }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="order-footer">
+                <div class="order-date">
+                    Ordered on: {{ order.created_at|date:"F d, Y at h:i A" }}
+                </div>
+                <div class="order-total">
+                    Total: ₹{{ order.total_amount }}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="no-orders">
+        <h2>No orders yet</h2>
+        <p>Start ordering some delicious coffee!</p>
+        <a href="{% url 'home' %}" class="btn" style="margin-top: 20px;">Browse Coffee</a>
+    </div>
+{% endif %}
+{% endblock %}
